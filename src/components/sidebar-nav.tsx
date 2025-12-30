@@ -84,7 +84,7 @@ export function SidebarNav() {
               <span className="text-xs text-muted-foreground">admin@nova.com</span>
             </div>
            </div>
-          <SidebarTrigger className="group-data-[collapsible=icon]:flex hidden" />
+          <SidebarTrigger className="hidden sm:flex" />
         </div>
       </SidebarFooter>
     </>
