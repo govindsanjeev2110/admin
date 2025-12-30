@@ -1,3 +1,6 @@
+'use client';
+
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -15,10 +18,34 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { orders } from '@/lib/placeholder-data';
+import { orders as initialOrders, type Order } from '@/lib/placeholder-data';
 import { format } from 'date-fns';
+import { Input } from '@/components/ui/input';
 
 export default function OrdersPage() {
+  const [orders, setOrders] = React.useState<Order[]>(initialOrders);
+
+  const handleQuantityChange = (orderId: string, newQuantity: string) => {
+    const quantityValue = Number(newQuantity);
+    if (!isNaN(quantityValue) && quantityValue >= 0) {
+      setOrders((prevOrders) =>
+        prevOrders.map((order) =>
+          order.id === orderId ? { ...order, quantity: quantityValue } : order
+        )
+      );
+    }
+  };
+  
+  const handleIssueOrder = (orderId: string) => {
+    setOrders((prevOrders) =>
+      prevOrders.map((order) =>
+        order.id === orderId
+          ? { ...order, status: 'Issued', issuedDate: new Date().toISOString() }
+          : order
+      )
+    );
+  };
+
   return (
     <div className="space-y-6">
       <h1 className="font-headline text-3xl font-bold tracking-tight">
@@ -40,7 +67,7 @@ export default function OrdersPage() {
                 <TableHead>Token Number</TableHead>
                 <TableHead>Created Date</TableHead>
                 <TableHead>Issued Date</TableHead>
-                <TableHead>Quantity</TableHead>
+                <TableHead className='w-[120px]'>Quantity</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
@@ -61,7 +88,18 @@ export default function OrdersPage() {
                       ? format(new Date(order.issuedDate), 'PPP')
                       : '-'}
                   </TableCell>
-                  <TableCell>{order.quantity}</TableCell>
+                  <TableCell>
+                    <Input
+                      type="number"
+                      min="0"
+                      value={order.quantity}
+                      onChange={(e) =>
+                        handleQuantityChange(order.id, e.target.value)
+                      }
+                      disabled={order.status === 'Issued'}
+                      className="w-24"
+                    />
+                  </TableCell>
                   <TableCell>
                     <Badge
                       variant={
@@ -70,7 +108,9 @@ export default function OrdersPage() {
                       className={
                         order.status === 'Issued'
                           ? 'bg-green-500/20 text-green-700 border-green-500/30'
-                          : order.status === 'Pending' ? 'bg-yellow-500/20 text-yellow-700 border-yellow-500/30' : ''
+                          : order.status === 'Pending'
+                          ? 'bg-yellow-500/20 text-yellow-700 border-yellow-500/30'
+                          : ''
                       }
                     >
                       {order.status}
@@ -78,7 +118,13 @@ export default function OrdersPage() {
                   </TableCell>
                   <TableCell>
                     {order.status === 'Pending' && (
-                      <Button size="sm">Issue Order</Button>
+                      <Button
+                        size="sm"
+                        onClick={() => handleIssueOrder(order.id)}
+                        disabled={!order.quantity || order.quantity <= 0}
+                      >
+                        Issue Order
+                      </Button>
                     )}
                   </TableCell>
                 </TableRow>

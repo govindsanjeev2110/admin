@@ -25,7 +25,15 @@ export const dashboardMetrics = [
   },
 ];
 
-export const users = [
+export type User = {
+    id: string;
+    name: string;
+    avatarId: string;
+    role: string;
+    status: 'Active' | 'Inactive';
+};
+
+export const users: User[] = [
   {
     id: '1',
     name: 'Olivia Martin',
@@ -72,7 +80,18 @@ export const overviewData = [
   { month: 'June', revenue: 5500, profit: 3600, users: 2500 },
 ];
 
-export const orders = [
+export type Order = {
+    id: string;
+    mobile: string;
+    name: string;
+    tokenNumber: string;
+    createdDate: string;
+    issuedDate: string | null;
+    quantity: number;
+    status: 'Pending' | 'Issued';
+};
+
+export const orders: Order[] = [
   {
     id: '1',
     mobile: '123-456-7890',
