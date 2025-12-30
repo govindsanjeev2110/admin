@@ -34,22 +34,12 @@ export default function OrdersPage() {
 
   React.useEffect(() => {
     const filterOrders = () => {
-      if (dateRange?.from && dateRange?.to) {
+      if (dateRange?.from) {
+        const start = startOfDay(dateRange.from);
+        const end = dateRange.to ? endOfDay(dateRange.to) : endOfDay(dateRange.from);
         const filtered = orders.filter((order) => {
           const createdDate = new Date(order.createdDate);
-          return isWithinInterval(createdDate, {
-            start: startOfDay(dateRange.from as Date),
-            end: endOfDay(dateRange.to as Date),
-          });
-        });
-        setFilteredOrders(filtered);
-      } else if (dateRange?.from) {
-        const filtered = orders.filter((order) => {
-          const createdDate = new Date(order.createdDate);
-          return isWithinInterval(createdDate, {
-            start: startOfDay(dateRange.from as Date),
-            end: endOfDay(dateRange.from as Date),
-          });
+          return isWithinInterval(createdDate, { start, end });
         });
         setFilteredOrders(filtered);
       } else {
@@ -59,7 +49,7 @@ export default function OrdersPage() {
 
     filterOrders();
   }, [dateRange, orders]);
-  
+
   const handleQuantityChange = (orderId: string, newQuantity: string) => {
     const quantityValue = Number(newQuantity);
     if (!isNaN(quantityValue) && quantityValue >= 0) {
@@ -98,6 +88,7 @@ export default function OrdersPage() {
             <DateRangePicker
               date={dateRange}
               onDateChange={setDateRange}
+              toDate={new Date()}
               className="max-w-sm"
             />
           </div>

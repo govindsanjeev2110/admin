@@ -17,12 +17,14 @@ import {
 interface DateRangePickerProps extends React.HTMLAttributes<HTMLDivElement> {
   date: DateRange | undefined
   onDateChange: (date: DateRange | undefined) => void
+  toDate?: Date
 }
 
 export function DateRangePicker({
   className,
   date,
   onDateChange,
+  toDate,
 }: DateRangePickerProps) {
   return (
     <div className={cn("grid gap-2", className)}>
@@ -59,6 +61,7 @@ export function DateRangePicker({
             selected={date}
             onSelect={onDateChange}
             numberOfMonths={2}
+            toDate={toDate}
           />
         </PopoverContent>
       </Popover>
