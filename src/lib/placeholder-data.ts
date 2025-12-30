@@ -71,3 +71,46 @@ export const overviewData = [
   { month: 'May', revenue: 5800, profit: 3400, users: 2350 },
   { month: 'June', revenue: 5500, profit: 3600, users: 2500 },
 ];
+
+export const orders = [
+  {
+    id: '1',
+    mobile: '123-456-7890',
+    name: 'John Doe',
+    tokenNumber: 'TKN12345',
+    createdDate: '2023-01-15T10:30:00Z',
+    issuedDate: null,
+    quantity: 2,
+    status: 'Pending',
+  },
+  {
+    id: '2',
+    mobile: '987-654-3210',
+    name: 'Jane Smith',
+    tokenNumber: 'TKN67890',
+    createdDate: '2023-01-14T14:00:00Z',
+    issuedDate: '2023-01-14T16:00:00Z',
+    quantity: 1,
+    status: 'Issued',
+  },
+  {
+    id: '3',
+    mobile: '555-123-4567',
+    name: 'Alice Johnson',
+    tokenNumber: 'TKN54321',
+    createdDate: '2023-01-13T09:00:00Z',
+    issuedDate: null,
+    status: 'Pending',
+    quantity: 5,
+  },
+  {
+    id: '4',
+    mobile: '555-987-6543',
+    name: 'Bob Williams',
+    tokenNumber: 'TKN09876',
+    createdDate: '2023-01-12T11:45:00Z',
+    issuedDate: '2023-01-12T12:00:00Z',
+    quantity: 3,
+    status: 'Issued',
+  },
+];

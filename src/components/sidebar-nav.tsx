@@ -18,18 +18,17 @@ import {
   FileText,
   BarChart3,
   Settings,
-  Shield,
-  LogOut,
+  ClipboardList,
   Atom,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 import { Separator } from './ui/separator';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/users', icon: Users, label: 'User Management' },
+  { href: '/orders', icon: ClipboardList, label: 'Order Management' },
   { href: '/content', icon: FileText, label: 'Content' },
   { href: '/reports', icon: BarChart3, label: 'Analytics' },
   { href: '/settings', icon: Settings, label: 'Settings' },
