@@ -34,8 +34,8 @@
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 231 48% 48%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 220 17% 95%;
-    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-accent: 25 95% 53%; /* dark orange */
+    --sidebar-accent-foreground: 0 0% 100%; /* white */
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 231 48% 48%;
   }
@@ -70,8 +70,8 @@
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 231 48% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 231 20% 18%;
-    --sidebar-accent-foreground: 240 48% 95.9%;
+    --sidebar-accent: 25 95% 53%; /* dark orange */
+    --sidebar-accent-foreground: 0 0% 100%; /* white */
     --sidebar-border: 231 20% 20%;
     --sidebar-ring: 231 48% 60%;
   }
@@ -83,5 +83,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .sidebar-hover-bg {
+    @apply hover:bg-sidebar-accent/90;
   }
 }
