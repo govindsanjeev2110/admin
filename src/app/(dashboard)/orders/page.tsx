@@ -32,7 +32,9 @@ export default function OrdersPage() {
     to: endOfDay(new Date()),
   });
 
-  React.useEffect(() => {
+  const handleFilterClick = () => {
+    // This is where you would make a call to your backend API
+    // For now, we'll filter the local data as a placeholder
     const filterOrders = () => {
       if (dateRange?.from) {
         const start = startOfDay(dateRange.from);
@@ -48,7 +50,14 @@ export default function OrdersPage() {
     };
 
     filterOrders();
-  }, [dateRange, orders]);
+  };
+
+  React.useEffect(() => {
+    // Load initial data for the default date range on component mount
+    handleFilterClick();
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orders]);
+
 
   const handleQuantityChange = (orderId: string, newQuantity: string) => {
     const quantityValue = Number(newQuantity);
@@ -85,12 +94,15 @@ export default function OrdersPage() {
                 View and manage all customer orders.
               </CardDescription>
             </div>
-            <DateRangePicker
-              date={dateRange}
-              onDateChange={setDateRange}
-              toDate={new Date()}
-              className="max-w-sm"
-            />
+            <div className="flex items-center gap-2">
+              <DateRangePicker
+                date={dateRange}
+                onDateChange={setDateRange}
+                toDate={new Date()}
+                className="max-w-sm"
+              />
+              <Button onClick={handleFilterClick}>Filter</Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
