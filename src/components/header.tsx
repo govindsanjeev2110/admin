@@ -11,11 +11,15 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
 
 export function Header() {
+    const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl;
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-      <SidebarTrigger />
+      <SidebarTrigger className="sm:hidden" />
       <div className="relative ml-auto flex-1 md:grow-0">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
         <Input
@@ -32,7 +36,7 @@ export function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://picsum.photos/seed/1/40/40" alt="Admin" data-ai-hint="person face" />
+              <AvatarImage src={getImage("avatar1")} alt="Admin" data-ai-hint="person face" />
               <AvatarFallback>A</AvatarFallback>
             </Avatar>
             <span className="sr-only">Toggle user menu</span>

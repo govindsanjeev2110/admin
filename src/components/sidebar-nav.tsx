@@ -10,6 +10,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   useSidebar,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -24,6 +25,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from './ui/separator';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -36,6 +38,8 @@ const navItems = [
 export function SidebarNav() {
   const pathname = usePathname();
   const { state } = useSidebar();
+  const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl;
+
 
   return (
     <>
@@ -69,15 +73,18 @@ export function SidebarNav() {
       </SidebarContent>
       <SidebarFooter className="flex flex-col">
         <Separator className="mb-2" />
-        <div className="flex items-center gap-2 p-2">
-          <Avatar className="h-8 w-8">
-            <AvatarImage src="https://picsum.photos/seed/1/40/40" alt="Admin" data-ai-hint="person face" />
-            <AvatarFallback>A</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-semibold">Admin User</span>
-            <span className="text-xs text-muted-foreground">admin@nova.com</span>
-          </div>
+        <div className="flex items-center justify-between gap-2 p-2">
+           <div className="flex items-center gap-2">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={getImage('avatar1')} alt="Admin" data-ai-hint="person face" />
+              <AvatarFallback>A</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+              <span className="text-sm font-semibold">Admin User</span>
+              <span className="text-xs text-muted-foreground">admin@nova.com</span>
+            </div>
+           </div>
+          <SidebarTrigger className="group-data-[collapsible=icon]:flex hidden" />
         </div>
       </SidebarFooter>
     </>
