@@ -19,12 +19,47 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { orders as initialOrders, type Order } from '@/lib/placeholder-data';
-import { format } from 'date-fns';
+import { format, isWithinInterval, startOfDay, endOfDay } from 'date-fns';
 import { Input } from '@/components/ui/input';
+import { DateRangePicker } from '@/components/ui/date-range-picker';
+import { DateRange } from 'react-day-picker';
 
 export default function OrdersPage() {
   const [orders, setOrders] = React.useState<Order[]>(initialOrders);
+  const [filteredOrders, setFilteredOrders] = React.useState<Order[]>([]);
+  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
+    from: startOfDay(new Date()),
+    to: endOfDay(new Date()),
+  });
 
+  React.useEffect(() => {
+    const filterOrders = () => {
+      if (dateRange?.from && dateRange?.to) {
+        const filtered = orders.filter((order) => {
+          const createdDate = new Date(order.createdDate);
+          return isWithinInterval(createdDate, {
+            start: startOfDay(dateRange.from as Date),
+            end: endOfDay(dateRange.to as Date),
+          });
+        });
+        setFilteredOrders(filtered);
+      } else if (dateRange?.from) {
+        const filtered = orders.filter((order) => {
+          const createdDate = new Date(order.createdDate);
+          return isWithinInterval(createdDate, {
+            start: startOfDay(dateRange.from as Date),
+            end: endOfDay(dateRange.from as Date),
+          });
+        });
+        setFilteredOrders(filtered);
+      } else {
+        setFilteredOrders(orders);
+      }
+    };
+
+    filterOrders();
+  }, [dateRange, orders]);
+  
   const handleQuantityChange = (orderId: string, newQuantity: string) => {
     const quantityValue = Number(newQuantity);
     if (!isNaN(quantityValue) && quantityValue >= 0) {
@@ -35,7 +70,7 @@ export default function OrdersPage() {
       );
     }
   };
-  
+
   const handleIssueOrder = (orderId: string) => {
     setOrders((prevOrders) =>
       prevOrders.map((order) =>
@@ -53,10 +88,19 @@ export default function OrdersPage() {
       </h1>
       <Card>
         <CardHeader>
-          <CardTitle>All Orders</CardTitle>
-          <CardDescription>
-            View and manage all customer orders.
-          </CardDescription>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>All Orders</CardTitle>
+              <CardDescription>
+                View and manage all customer orders.
+              </CardDescription>
+            </div>
+            <DateRangePicker
+              date={dateRange}
+              onDateChange={setDateRange}
+              className="max-w-sm"
+            />
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
@@ -67,7 +111,7 @@ export default function OrdersPage() {
                 <TableHead>Token Number</TableHead>
                 <TableHead>Created Date</TableHead>
                 <TableHead>Issued Date</TableHead>
-                <TableHead className='w-[120px]'>Quantity</TableHead>
+                <TableHead className="w-[120px]">Quantity</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
@@ -75,60 +119,68 @@ export default function OrdersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {orders.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell>{order.mobile}</TableCell>
-                  <TableCell>{order.name}</TableCell>
-                  <TableCell>{order.tokenNumber}</TableCell>
-                  <TableCell>
-                    {format(new Date(order.createdDate), 'PPP')}
-                  </TableCell>
-                  <TableCell>
-                    {order.issuedDate
-                      ? format(new Date(order.issuedDate), 'PPP')
-                      : '-'}
-                  </TableCell>
-                  <TableCell>
-                    <Input
-                      type="number"
-                      min="0"
-                      value={order.quantity}
-                      onChange={(e) =>
-                        handleQuantityChange(order.id, e.target.value)
-                      }
-                      disabled={order.status === 'Issued'}
-                      className="w-24"
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={
-                        order.status === 'Issued' ? 'default' : 'secondary'
-                      }
-                      className={
-                        order.status === 'Issued'
-                          ? 'bg-green-500/20 text-green-700 border-green-500/30'
-                          : order.status === 'Pending'
-                          ? 'bg-yellow-500/20 text-yellow-700 border-yellow-500/30'
-                          : ''
-                      }
-                    >
-                      {order.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {order.status === 'Pending' && (
-                      <Button
-                        size="sm"
-                        onClick={() => handleIssueOrder(order.id)}
-                        disabled={!order.quantity || order.quantity <= 0}
+              {filteredOrders.length > 0 ? (
+                filteredOrders.map((order) => (
+                  <TableRow key={order.id}>
+                    <TableCell>{order.mobile}</TableCell>
+                    <TableCell>{order.name}</TableCell>
+                    <TableCell>{order.tokenNumber}</TableCell>
+                    <TableCell>
+                      {format(new Date(order.createdDate), 'PPP p')}
+                    </TableCell>
+                    <TableCell>
+                      {order.issuedDate
+                        ? format(new Date(order.issuedDate), 'PPP p')
+                        : '-'}
+                    </TableCell>
+                    <TableCell>
+                      <Input
+                        type="number"
+                        min="0"
+                        value={order.quantity}
+                        onChange={(e) =>
+                          handleQuantityChange(order.id, e.target.value)
+                        }
+                        disabled={order.status === 'Issued'}
+                        className="w-24"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={
+                          order.status === 'Issued' ? 'default' : 'secondary'
+                        }
+                        className={
+                          order.status === 'Issued'
+                            ? 'bg-green-500/20 text-green-700 border-green-500/30'
+                            : order.status === 'Pending'
+                            ? 'bg-yellow-500/20 text-yellow-700 border-yellow-500/30'
+                            : ''
+                        }
                       >
-                        Issue Order
-                      </Button>
-                    )}
+                        {order.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {order.status === 'Pending' && (
+                        <Button
+                          size="sm"
+                          onClick={() => handleIssueOrder(order.id)}
+                          disabled={!order.quantity || order.quantity <= 0}
+                        >
+                          Issue Order
+                        </Button>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={8} className="h-24 text-center">
+                    No orders found for the selected date range.
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>
