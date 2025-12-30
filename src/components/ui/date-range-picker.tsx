@@ -3,7 +3,7 @@
 import * as React from "react"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
-import { DateRange } from "react-day-picker"
+import { DateRange, DayPicker } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -26,9 +26,11 @@ export function DateRangePicker({
   onDateChange,
   toDate,
 }: DateRangePickerProps) {
+  const [month, setMonth] = React.useState<Date | undefined>(date?.from)
+
   return (
     <div className={cn("grid gap-2", className)}>
-      <Popover>
+      <Popover onOpenChange={() => setMonth(date?.from)}>
         <PopoverTrigger asChild>
           <Button
             id="date"
@@ -58,10 +60,15 @@ export function DateRangePicker({
             initialFocus
             mode="range"
             defaultMonth={date?.from}
+            month={month}
+            onMonthChange={setMonth}
             selected={date}
             onSelect={onDateChange}
             numberOfMonths={2}
             toDate={toDate}
+            captionLayout="dropdown-buttons"
+            fromYear={new Date().getFullYear() - 5}
+            toYear={new Date().getFullYear()}
           />
         </PopoverContent>
       </Popover>
