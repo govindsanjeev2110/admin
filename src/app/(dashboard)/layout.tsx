@@ -3,6 +3,7 @@ import {
   SidebarProvider,
   Sidebar,
   SidebarInset,
+  SidebarRail,
 } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/sidebar-nav';
 import { Header } from '@/components/header';
@@ -14,8 +15,9 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar collapsible="icon">
         <SidebarNav />
+        <SidebarRail />
       </Sidebar>
       <SidebarInset>
         <Header />
